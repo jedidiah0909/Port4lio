@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Audu Jedidiah — Software Developer &amp; Automation Builder</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&family=DM+Serif+Display:ital@0;1&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+</head>
+<body>
+
+  <!-- CUSTOM CURSOR -->
+  <div class="cursor" id="cursor"></div>
+  <div class="cursor-dot" id="cursorDot"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader" role="status" aria-label="Loading">
+    <div class="loader-bg-grid" aria-hidden="true"></div>
+    <span class="loader-corner lc-tl" aria-hidden="true"></span>
+    <span class="loader-corner lc-tr" aria-hidden="true"></span>
+    <span class="loader-corner lc-bl" aria-hidden="true"></span>
+    <span class="loader-corner lc-br" aria-hidden="true"></span>
+    <div class="loader-inner">
+      <div class="loader-monogram" aria-hidden="true">
+        <span class="lm-j">J</span><span class="lm-d">D</span>
+      </div>
+      <p class="loader-tagline">Audu Jedidiah</p>
+      <div class="loader-track">
+        <div class="loader-fill" id="loaderFill"></div>
+        <div class="loader-fill-dot" id="loaderFillDot"></div>
+      </div>
+      <p class="loader-pct" id="loaderPct">0%</p>
+    </div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="nav" id="nav">
+    <a href="#home" class="nav-logo">JD<span class="nav-logo-dot">.</span></a>
+    <button class="nav-menu-btn" id="navMenuBtn" aria-label="Open menu" aria-expanded="false">
+      <span></span><span></span>
+    </button>
+    <a href="#contact" class="nav-cta">Hire Me</a>
+  </nav>
+
+  <!-- MOBILE MENU DRAWER (sticky top, not fullscreen) -->
+  <div class="mobile-menu" id="mobileMenu" role="dialog" aria-label="Navigation" aria-hidden="true">
+    <div class="mm-inner">
+      <ul role="list">
+        <li><a href="#about"        class="mm-link">About</a></li>
+        <li><a href="#services"     class="mm-link">Services</a></li>
+        <li><a href="#work"         class="mm-link">Work</a></li>
+        <li><a href="#testimonials" class="mm-link">Clients</a></li>
+        <li><a href="#contact"      class="mm-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="mm-cta-btn mm-link">Hire Me</a>
+    </div>
+  </div>
+  <div class="mm-backdrop" id="mmBackdrop" aria-hidden="true"></div>
+
+  <!-- TUBELIGHT PILL NAV -->
+  <div class="tl-wrap" id="tlWrap">
+    <div class="tl-pill" id="tlPill">
+
+      <a href="#home" class="tl-item tl-active" data-section="home">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span class="tl-label">Home</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+      <a href="#about" class="tl-item" data-section="about">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span class="tl-label">About</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+      <a href="#services" class="tl-item" data-section="services">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        <span class="tl-label">Services</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+      <a href="#work" class="tl-item" data-section="work">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+        <span class="tl-label">Work</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+      <a href="#testimonials" class="tl-item" data-section="testimonials">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        <span class="tl-label">Clients</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+      <a href="#contact" class="tl-item" data-section="contact">
+        <svg class="tl-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        <span class="tl-label">Contact</span>
+        <span class="tl-lamp" aria-hidden="true"><span class="tl-lamp-bar"></span><span class="tl-lamp-glow"></span></span>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- HERO -->
+  <section class="hero" id="home">
+    <div id="shaderCanvas" aria-hidden="true"></div>
+    <div class="hero-noise"></div>
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+
+    <div class="hero-inner">
+      <div class="hero-text">
+        <div class="hero-tag reveal-up" style="--d:0.1s">
+          <span class="tag-dot"></span> Available for work
+        </div>
+        <h1 class="hero-title">
+          <span class="hero-title-line reveal-up" style="--d:0.2s">Software</span>
+          <span class="hero-title-line hero-title-italic reveal-up" style="--d:0.35s">Developer</span>
+          <span class="hero-title-line reveal-up" style="--d:0.5s">&amp; Automation Builder</span>
+        </h1>
+        <p class="hero-sub reveal-up" style="--d:0.65s">
+          Audu Jedidiah — helping businesses grow with high-converting websites, AI-powered workflows, and automation systems built to scale.
+        </p>
+        <div class="hero-actions reveal-up" style="--d:0.8s">
+          <a href="#work" class="btn btn-primary">View My Work</a>
+          <a href="#contact" class="btn btn-ghost">Let's Talk</a>
+        </div>
+        <div class="hero-stats reveal-up" style="--d:0.95s">
+          <div class="stat"><strong>4+</strong><span>Years Exp.</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>30+</strong><span>Projects</span></div>
+          <div class="stat-divider"></div>
+          <div class="stat"><strong>15+</strong><span>Clients</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hero-scroll">
+      <div class="scroll-line"></div>
+      <span>scroll</span>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-inner">
+      <span>React.js</span><span class="ticker-sep">✦</span>
+      <span>n8n Automation</span><span class="ticker-sep">✦</span>
+      <span>AI Workflows</span><span class="ticker-sep">✦</span>
+      <span>HTML5</span><span class="ticker-sep">✦</span>
+      <span>CSS3</span><span class="ticker-sep">✦</span>
+      <span>JavaScript</span><span class="ticker-sep">✦</span>
+      <span>E-Commerce</span><span class="ticker-sep">✦</span>
+      <span>Lead Generation</span><span class="ticker-sep">✦</span>
+      <span>SEO Optimization</span><span class="ticker-sep">✦</span>
+      <span>Performance</span><span class="ticker-sep">✦</span>
+      <span>React.js</span><span class="ticker-sep">✦</span>
+      <span>n8n Automation</span><span class="ticker-sep">✦</span>
+      <span>AI Workflows</span><span class="ticker-sep">✦</span>
+      <span>HTML5</span><span class="ticker-sep">✦</span>
+      <span>CSS3</span><span class="ticker-sep">✦</span>
+      <span>JavaScript</span><span class="ticker-sep">✦</span>
+      <span>E-Commerce</span><span class="ticker-sep">✦</span>
+      <span>Lead Generation</span><span class="ticker-sep">✦</span>
+      <span>SEO Optimization</span><span class="ticker-sep">✦</span>
+      <span>Performance</span><span class="ticker-sep">✦</span>
+    </div>
+  </div>
+
+  <!-- ABOUT -->
+  <section class="about section" id="about">
+    <div class="container">
+      <div class="about-grid">
+
+        <div class="about-img-col">
+          <div class="about-img-wrap js-reveal">
+            <img src="img/new pic.jpg" alt="Audu Jedidiah" class="about-photo"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+            <div class="about-img-placeholder" style="display:none"><span>JD</span></div>
+            <div class="about-exp-badge">
+              <strong>4+</strong>
+              <span>Years of<br/>Experience</span>
+            </div>
+          </div>
+          <div class="about-skills js-reveal" style="--delay:0.15s">
+            <span class="skill-tag">React</span>
+            <span class="skill-tag">JavaScript</span>
+            <span class="skill-tag">n8n Automation</span>
+            <span class="skill-tag">AI Workflows</span>
+            <span class="skill-tag">CSS3</span>
+            <span class="skill-tag">Figma</span>
+            <span class="skill-tag">SEO / AEO</span>
+            <span class="skill-tag">Git</span>
+          </div>
+        </div>
+
+        <div class="about-text-col">
+          <div class="section-label js-reveal">— About Me</div>
+          <h2 class="section-title js-reveal" style="--delay:0.1s">
+            I don't just build websites.<br/><em>I build growth systems.</em>
+          </h2>
+          <p class="about-body js-reveal" style="--delay:0.2s">
+            I'm <strong>Audu Jedidiah</strong> — a software developer and automation builder based in Nigeria. I help businesses grow online by combining high-converting websites, smart automation, and AI-powered workflows into systems that produce real results. I care less about lines of code and more about the outcomes those lines of code create for your business.
+          </p>
+          <p class="about-body js-reveal" style="--delay:0.3s">
+            Over 4+ years I've built everything from e-commerce stores and real estate platforms to lead generation pipelines and AI-driven automation systems using n8n. Every project gets the same focus: clean execution, business clarity, and results you can measure.
+          </p>
+
+          <div class="about-strengths js-reveal" style="--delay:0.35s">
+            <div class="about-strength-item"><span class="as-dot"></span>Frontend Development &amp; Web Systems</div>
+            <div class="about-strength-item"><span class="as-dot"></span>Business Websites &amp; High-Converting Landing Pages</div>
+            <div class="about-strength-item"><span class="as-dot"></span>Automation with n8n &amp; AI-Powered Workflows</div>
+            <div class="about-strength-item"><span class="as-dot"></span>E-Commerce &amp; Lead Generation Systems</div>
+          </div>
+
+          <p class="about-closing js-reveal" style="--delay:0.4s">
+            If you're a business that wants to grow faster, attract more leads, and operate smarter — let's build it together.
+          </p>
+
+          <div class="about-ctas js-reveal" style="--delay:0.45s">
+            <a href="#contact" class="btn btn-primary">Work With Me</a>
+            <a href="#" class="btn btn-outline" download>Download CV</a>
+          </div>
+          <div class="about-contact-line js-reveal" style="--delay:0.5s">
+            <a href="tel:+2348035113870">+234 803 511 3870</a>
+            <span>·</span>
+            <a href="tel:+2349139695780">+234 913 969 5780</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="services section" id="services">
+    <div class="container">
+
+      <div class="services-header">
+        <div class="section-label js-reveal">— Services</div>
+        <h2 class="section-title js-reveal" style="--delay:0.1s">Solutions built<br/><em>for your growth</em></h2>
+        <p class="services-sub js-reveal" style="--delay:0.2s">
+          From high-converting websites to AI-powered automation — every service is engineered to move your business forward.
+        </p>
+      </div>
+
+      <div class="services-cards">
+
+        <div class="service-card js-reveal" style="--delay:0s">
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+          <div class="sc-num">01</div>
+          <h3 class="sc-title">Business Website Development</h3>
+          <p class="sc-desc">Modern, responsive websites built for performance and scalability. Every page optimised for conversions — turning visitors into paying customers.</p>
+          <ul class="sc-list">
+            <li>Mobile-first responsive design</li>
+            <li>Conversion-optimised layouts</li>
+            <li>Fast load times &amp; SEO-ready</li>
+          </ul>
+        </div>
+
+        <div class="service-card js-reveal" style="--delay:0.06s">
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <div class="sc-num">02</div>
+          <h3 class="sc-title">Landing Page Development</h3>
+          <p class="sc-desc">Sales-driven pages purpose-built for marketing campaigns. Designed to capture leads and drive action from the very first second.</p>
+          <ul class="sc-list">
+            <li>Built for marketing campaigns</li>
+            <li>Optimised for lead capture</li>
+            <li>A/B testing ready</li>
+          </ul>
+        </div>
+
+        <div class="service-card js-reveal" style="--delay:0.12s">
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg></div>
+          <div class="sc-num">03</div>
+          <h3 class="sc-title">E-Commerce Development</h3>
+          <p class="sc-desc">Full online stores with secure payment integration, product management, and checkout flows designed to reduce drop-off and boost order value.</p>
+          <ul class="sc-list">
+            <li>Secure payment integration</li>
+            <li>Product management systems</li>
+            <li>Mobile-optimised checkout</li>
+          </ul>
+        </div>
+
+        <div class="service-card js-reveal" style="--delay:0.18s">
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div class="sc-num">04</div>
+          <h3 class="sc-title">Lead Generation Automation</h3>
+          <p class="sc-desc">Automated systems that capture, qualify, and nurture leads 24/7. Connect your website to CRMs and trigger follow-up sequences automatically.</p>
+          <ul class="sc-list">
+            <li>Automated lead collection</li>
+            <li>CRM integrations</li>
+            <li>Email follow-up sequences</li>
+          </ul>
+        </div>
+
+        <div class="service-card service-card-featured js-reveal" style="--delay:0.24s">
+          <span class="sc-badge">Most Popular</span>
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div class="sc-num">05</div>
+          <h3 class="sc-title">AI Workflow Automation</h3>
+          <p class="sc-desc">AI-powered business workflows built with n8n. Automate repetitive tasks, process data intelligently, and free your team to focus on growth.</p>
+          <ul class="sc-list">
+            <li>AI-powered business workflows</li>
+            <li>Automation using n8n</li>
+            <li>Data processing &amp; task automation</li>
+          </ul>
+        </div>
+
+        <div class="service-card js-reveal" style="--delay:0.30s">
+          <div class="sc-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+          <div class="sc-num">06</div>
+          <h3 class="sc-title">Custom Web Solutions</h3>
+          <p class="sc-desc">Tailored tools built specifically for your business — internal dashboards, web apps, and process automation systems that fit exactly how you operate.</p>
+          <ul class="sc-list">
+            <li>Web apps &amp; dashboards</li>
+            <li>Process automation systems</li>
+            <li>Tailored to your workflow</li>
+          </ul>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WORK / PORTFOLIO -->
+  <section class="work section" id="work">
+    <div class="container">
+      <div class="work-header">
+        <div class="section-label js-reveal">— Selected Work</div>
+        <h2 class="section-title js-reveal" style="--delay:0.1s">Recently done<br/><em>projects</em></h2>
+      </div>
+
+      <div id="cs-projects" hidden aria-hidden="true">
+        <article data-title="GROWTH" data-tag="Latest · Portfolio"
+          data-desc="A dynamic business growth platform with real-time analytics and interactive data visualisation."
+          data-img="https://images.unsplash.com/photo-1551288049-bebda4e38f71?q=80&w=900&auto=format&fit=crop"
+          data-href="https://growth-six.vercel.app/"></article>
+        <article data-title="Shred" data-tag="Popular · Portfolio"
+          data-desc="A gym website that helps with daily routine"
+          data-img="./img/shred.png"
+          data-href="https://shred-six.vercel.app/"></article>
+        <article data-title="Luxe" data-tag="Real Estate"
+          data-desc="A modern real estate website with property listings and immersive design."
+          data-img="./img/luxe.png"
+          data-href="https://luxe-sandy-eight.vercel.app/"></article>
+        <article data-title="GNSL" data-tag="E-Commerce"
+          data-desc="A premium e-commerce clothing brand with full cart and checkout experience."
+          data-img="./img/gnsl.png"
+          data-href="https://gnsl.vercel.app/"></article>
+        <article data-title="NewsGrid" data-tag="Popular · Portfolio"
+          data-desc="A responsive news aggregator with live API data, category filtering and clean editorial layout."
+          data-img="https://images.unsplash.com/photo-1504711434969-e33886168f5c?q=80&w=900&auto=format&fit=crop"
+          data-href="https://newsgrid-blond.vercel.app/"></article>
+        <article data-title="Uglynaked.shop" data-tag="Popular · E-Commerce"
+          data-desc="Full e-commerce storefront with cart system, product filtering, and mobile-optimised checkout."
+          data-img="https://images.unsplash.com/photo-1607082348824-0a96f2a4b9da?q=80&w=900&auto=format&fit=crop"
+          data-href="https://uglynaked-shop.vercel.app/"></article>
+        <article data-title="Vision Pro" data-tag="Latest · Product"
+          data-desc="Apple Vision Pro landing page clone — immersive scroll animations and 3D perspective effects."
+          data-img="https://images.unsplash.com/photo-1617802690992-15d93263d3a9?q=80&w=900&auto=format&fit=crop"
+          data-href="https://apple-vision-pro-clone-iota.vercel.app/"></article>
+        <article data-title="SpaceX" data-tag="Portfolio"
+          data-desc="SpaceX-inspired landing page with parallax star fields and cinematic hero transitions."
+          data-img="https://images.unsplash.com/photo-1516849841032-87cbac4d88f7?q=80&w=900&auto=format&fit=crop"
+          data-href="https://space-x-gamma-teal.vercel.app/"></article>
+        <article data-title="Tesla" data-tag="Popular · Portfolio"
+          data-desc="Tesla homepage recreation with full-page scroll sections and smooth transitions."
+          data-img="https://images.unsplash.com/photo-1617788138017-80ad40651399?q=80&w=900&auto=format&fit=crop"
+          data-href="https://tesla-blond.vercel.app/"></article>
+        
+      </div>
+
+      <div class="cs-outer js-reveal" style="--delay:0.2s" id="cardStackWrap" tabindex="0"
+           aria-label="Project card stack. Use left/right arrow keys to navigate.">
+        <div class="cs-glow cs-glow-top" aria-hidden="true"></div>
+        <div class="cs-glow cs-glow-bottom" aria-hidden="true"></div>
+        <div class="cs-stage" id="csStage"></div>
+        <div class="cs-dots-row" id="csDotsRow">
+          <div class="cs-dots" id="csDots"></div>
+          <a class="cs-ext-link" id="csExtLink" href="#" target="_blank" rel="noreferrer" aria-label="Open project">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h6"/>
+              <polyline points="16 3 21 3 21 8"/><line x1="10" y1="14" x2="21" y2="3"/>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="testimonials section" id="testimonials">
+    <div class="container">
+      <div class="section-label js-reveal">— Client Testimonials</div>
+      <h2 class="section-title js-reveal" style="--delay:0.1s">What people<br/><em>say about me</em></h2>
+
+      <div class="ts-stack-wrap js-reveal" style="--delay:0.2s" id="tsStack">
+        <div class="ts-pagination" id="tsPagination" role="tablist" aria-label="Testimonial navigation"></div>
+      </div>
+
+      <div class="testi-stats-bar js-reveal" style="--delay:0.35s">
+        <div class="testi-stat-item"><strong>15+</strong><span>Happy Clients</span></div>
+        <div class="testi-stat-divider"></div>
+        <div class="testi-stat-item"><strong>30+</strong><span>Projects Delivered</span></div>
+        <div class="testi-stat-divider"></div>
+        <div class="testi-stat-item"><strong>4+</strong><span>Years Active</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact section" id="contact">
+    <div class="container">
+      <div class="contact-grid">
+        <div class="contact-left">
+          <div class="section-label js-reveal">— Get In Touch</div>
+          <h2 class="contact-title js-reveal" style="--delay:0.1s">Let's build<br/>something<br/><em>great together</em></h2>
+          <p class="contact-body js-reveal" style="--delay:0.2s">
+            Whether you have a project in mind, need a quote, or just want to say hello — my inbox is always open. I typically reply within 24 hours.
+          </p>
+          <div class="contact-links js-reveal" style="--delay:0.3s">
+            <a href="tel:+2348035113870" class="contact-link-item">
+              <div class="contact-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.37 2 2 0 0 1 3.58 1h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L7.91 8.75a16 16 0 0 0 6 6l.92-.92a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              </div>
+              <div>
+                <strong>+234 803 511 3870</strong>
+                <span>+234 913 969 5780</span>
+              </div>
+            </a>
+            <a href="mailto:audujed@gmail.com" class="contact-link-item">
+              <div class="contact-link-icon">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+              </div>
+              <div>
+                <strong>Send me an email</strong>
+                <span>jedidiahaudu0909@yahoo.com</span>
+              </div>
+            </a>
+          </div>
+        </div>
+
+        <div class="contact-right js-reveal" style="--delay:0.2s">
+          <form class="contact-form" id="contactForm">
+            <div class="form-row">
+              <div class="form-group"><label>First Name</label><input type="text" placeholder="Jane" required /></div>
+              <div class="form-group"><label>Last Name</label><input type="text" placeholder="Doe" required /></div>
+            </div>
+            <div class="form-group"><label>Email</label><input type="email" placeholder="jane@example.com" required /></div>
+            <div class="form-group"><label>Subject</label><input type="text" placeholder="Project enquiry" /></div>
+            <div class="form-group"><label>Message</label><textarea rows="5" placeholder="Tell me about your project…" required></textarea></div>
+            <button type="submit" class="btn btn-primary btn-full" id="formSubmit">Send Message</button>
+            <p class="form-success" id="formSuccess">&#10003; Message sent! I'll reply within 24 hours.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer footer-wave" id="footerWave">
+    <div class="footer-wave-inner">
+      <div class="footer-wave-left">
+        <ul class="footer-wave-links">
+          <li><a href="#home" class="footer-logo">JD<span>.</span></a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+        <p class="footer-wave-copy">&#169; <span id="footerYear"></span> Audu Jedidiah. All rights reserved.</p>
+      </div>
+      <div class="footer-wave-right">
+        <ul class="footer-wave-links">
+          <li><a href="#services">Services</a></li>
+          <li><a href="#testimonials">Clients</a></li>
+          <li><a href="https://github.com/" target="_blank" rel="noopener">GitHub</a></li>
+          <li><a href="https://linkedin.com/" target="_blank" rel="noopener">LinkedIn</a></li>
+          <li><a href="https://twitter.com/" target="_blank" rel="noopener">Twitter</a></li>
+        </ul>
+        <div class="footer-wave-top-btn">
+          <button id="backToTop" class="footer-back-top">Back to top &#8593;</button>
+        </div>
+      </div>
+    </div>
+    <div id="waveContainer" class="footer-wave-bars" aria-hidden="true"></div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <script src="script.js"></script>
+  <style>
+    #shaderCanvas { position:absolute; inset:0; z-index:0; width:100%; height:100%; }
+    #shaderCanvas canvas { display:block; width:100% !important; height:100% !important; }
+  </style>
+</body>
+</html>
